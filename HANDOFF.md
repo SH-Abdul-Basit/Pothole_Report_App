@@ -31,6 +31,9 @@ road-report/
   SPEC.md                 full prototype spec (scope, data model, API, cost formulas, capture protocol, risks)
   sample-report.json      data shape the annex renders from
   README.md               run instructions, routes, limits
+  Dockerfile              Fly.io image: ffmpeg + WeasyPrint deps + fonts
+  fly.toml                one Machine, 3 GB volume at /data, Singapore region
+  .dockerignore           keeps local media and runtime data out of the image
   app/                    working local app (see below)
   data/                   runtime reports, frames, maps, tile cache
   run.sh                  start uvicorn on 127.0.0.1:8000
@@ -62,6 +65,17 @@ road-report/
 - Storage: JSON files under `data/reports/RWP-YYYY-NNNNNN/`, report ids increment in `data/counter.json`; uploaded video deleted after analysis.
 
 **Verified in this session:** demo clip → 0.36 m², HIGH severity, coin detected in 4/4 frames, Saidpur Road geofence → Rawalpindi Municipal Corporation, cost PKR 2,500–4,100 (placeholder rates).
+
+## Deployment (Fly.io)
+
+- Live at <https://pothole-report-rawalpindi.fly.dev>; app `pothole-report-rawalpindi` (Fly hostnames are lowercase); primary region `sin`.
+- One `shared-cpu-1x` 1 GB Machine with a 3 GB volume `roadreport_data` mounted at `/data`.
+- `ROADREPORT_DATA_DIR=/data` in `fly.toml`; local runs still use `./data`.
+- Deploy with `fly deploy --ha=false`. Do not scale to two Machines: JSON storage and `counter.json` are single-writer and volumes are per-Machine.
+- Public URL, no auth or rate limiting; report IDs are sequential, so anyone with the URL can read reports. Add an access gate before using it for sensitive locations.
+- Responses send `X-Robots-Tag: noindex, nofollow` and `/robots.txt` disallows crawlers, so reports are unlisted but not access-controlled.
+- First request after idle has a cold start; set `min_machines_running = 1` to keep it warm.
+- Demo report `RWP-2026-000001` exists on the live volume (Saidpur Road, 0.301 m², HIGH, PKR 2,300–3,700).
 
 ## Still placeholder
 

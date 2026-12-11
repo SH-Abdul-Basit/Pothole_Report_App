@@ -21,7 +21,7 @@ ZOOM = 16
 COLS, ROWS = 3, 3
 TILE = 256
 CROP_W, CROP_H = 720, 460
-UA = "RoadReportPrototype/0.2 (local Rawalpindi pilot; low volume)"
+UA = "PotholeReportRawalpindi/0.2 (+https://pothole-report-rawalpindi.fly.dev; low volume)"
 
 
 def _tile_xy(lat: float, lng: float, z: int) -> tuple[float, float]:

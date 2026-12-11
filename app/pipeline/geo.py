@@ -13,7 +13,7 @@ def reverse_geocode(lat: float, lng: float, timeout: float = 3.5) -> str | None:
     url = f"https://nominatim.openstreetmap.org/reverse?{params}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "RoadReportPrototype/0.2 (local Rawalpindi pilot)"},
+        headers={"User-Agent": "PotholeReportRawalpindi/0.2 (+https://pothole-report-rawalpindi.fly.dev; low volume)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:

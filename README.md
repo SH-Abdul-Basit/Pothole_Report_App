@@ -2,32 +2,23 @@
 
 Turns a phone video of a pothole into a 2-page evidence annex a citizen can attach to an official complaint. Rawalpindi pilot. **Not a government document.**
 
-## Run the app
+**Live app: <https://pothole-report-rawalpindi.fly.dev>** · [Example report](https://pothole-report-rawalpindi.fly.dev/r/RWP-2026-000001)
 
-```bash
-cd /home/y2ksurviver/Project/Street_Repair_App
-.venv/bin/pip install -r requirements.txt
-./run.sh                      # http://127.0.0.1:8000
-# or: .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+[![Road Report capture screen](docs/app-home.png)](https://pothole-report-rawalpindi.fly.dev)
 
-Open <http://127.0.0.1:8000>, choose a video, click the map to drop a pin,
-tick the capture confirmation, and press **Build my annex**. The report page
-shows the frames, severity, suggested authority, and a cost range, with a
-download link for the PDF.
-
-A synthetic test clip is included:
-
-```bash
-.venv/bin/python scripts/make_demo_video.py   # → data/demo/pothole-demo.mp4
-```
+Open the live link, choose a video, click the map to drop a pin, tick the capture
+confirmation, and press **Build my annex**. The report page shows the frames,
+severity, suggested authority, and a cost range, with a download link for the PDF.
 
 ## What's here
 
 ```
 SPEC.md                  prototype spec: scope, data model, cost model, risks
-HANDOFF.md               locked decisions and current state
+HANDOFF.md               locked decisions, current state, deploy notes
 sample-report.json       the data shape the annex is rendered from
+Dockerfile               image with ffmpeg, WeasyPrint deps and fonts
+fly.toml                 one Fly Machine, 3 GB volume at /data
+docs/app-home.png        screenshot used in this README
 app/
   main.py                FastAPI routes and the upload → pipeline flow
   storage.py             JSON-file storage, RWP-YYYY-NNNNNN ids
@@ -85,7 +76,8 @@ validation/              officer validation pack and citizen sheet
 - One defect per upload; frames only, the original video is deleted after analysis.
 - Authority follows the pin through approximate pilot polygons; always verify the department.
 - Cost is a planning range from illustrative rates, never a quotation or completion promise.
-- Local prototype: no accounts, no rate limiting, JSON files under `data/`, single-process pipeline.
+- Public deployment: no accounts and no rate limit; report IDs are sequential, so anyone with the link can read reports. Pages send `noindex` but are not access-controlled.
+- JSON files on one volume and a single-process pipeline, so the app runs as one Machine.
 
 ## Validation
 
