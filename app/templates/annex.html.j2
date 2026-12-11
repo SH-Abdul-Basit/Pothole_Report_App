@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Road Defect Evidence Annex — {{ id }}</title>
+<meta name="author" content="Road Report prototype">
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 15mm 13mm;
+    @bottom-left {
+      content: "Evidence annex · {{ id }} · supplementary evidence, not a government document";
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.8pt;
+      color: #7b8794;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.8pt;
+      color: #7b8794;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Liberation Sans", "Noto Sans", sans-serif;
+    font-size: 8.4pt;
+    line-height: 1.34;
+    color: #1b2430;
+  }
+
+  .page-break { page-break-before: always; }
+
+  .head { width: 100%; border-collapse: collapse; }
+  .head td { vertical-align: bottom; padding: 0; }
+  .brand {
+    font-size: 14.5pt;
+    font-weight: bold;
+    letter-spacing: .05em;
+    color: #16243d;
+    line-height: 1.1;
+  }
+  .brand small {
+    display: block;
+    font-size: 7pt;
+    font-weight: normal;
+    letter-spacing: .12em;
+    color: #5b6b7c;
+    margin-top: 2px;
+  }
+  .docid { text-align: right; font-size: 7.8pt; color: #3d4b5c; }
+  .docid strong { color: #16243d; font-size: 8.6pt; }
+
+  .rule { border-top: 2px solid #16243d; margin: 5px 0 6px; }
+
+  .warning {
+    background: #fff4e0;
+    border-left: 3px solid #b26a00;
+    padding: 4px 8px;
+    font-size: 7pt;
+    color: #7a4a00;
+    margin: 0 0 7px;
+  }
+  .warning strong { letter-spacing: .04em; }
+
+  .urdu {
+    border: 1px solid #d7dde4;
+    background: #fafbfc;
+    padding: 7px 11px 6px;
+    margin-bottom: 8px;
+  }
+  .urdu .ut {
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: #16243d;
+    margin: 0 0 3px;
+  }
+  .urdu p {
+    font-family: "Noto Sans Arabic", sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .urdu .muted { color: #5b6b7c; font-size: 8.4pt; }
+
+  h2 {
+    font-size: 7pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #5b6b7c;
+    margin: 9px 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #d7dde4;
+    font-weight: bold;
+  }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data td { padding: 2.4px 0; vertical-align: top; }
+  table.data td.k { color: #5b6b7c; width: 31%; }
+  table.data td.v { color: #1b2430; }
+
+  .cols { width: 100%; border-collapse: collapse; }
+  .cols td { vertical-align: top; padding: 0; }
+  .gap { width: 10px; }
+
+  .map-wrap { border: 1px solid #d7dde4; padding: 3px; }
+  .map-wrap img { width: 100%; display: block; }
+  .map-cap { font-size: 6.6pt; color: #7b8794; margin-top: 2px; }
+
+  .verify {
+    display: inline-block;
+    background: #fff4e0;
+    border: 1px solid #e6c78f;
+    color: #7a4a00;
+    font-size: 6.6pt;
+    padding: 1px 4px;
+    letter-spacing: .04em;
+  }
+
+  table.stats { width: 100%; border-collapse: collapse; margin-top: 1px; }
+  table.stats td {
+    width: 25%;
+    border: 1px solid #e1e6eb;
+    background: #f7f9fb;
+    padding: 5px 6px;
+    vertical-align: top;
+  }
+  .sl { font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: #6b7785; }
+  .sv { font-size: 11pt; font-weight: bold; color: #16243d; margin-top: 1px; }
+  .sv small { font-size: 7pt; font-weight: normal; color: #5b6b7c; }
+  .sv.high { color: #a3271f; }
+  .sv.medium { color: #b26a00; }
+  .sv.low { color: #1f6b45; }
+  .sv.unknown { color: #5b6b7c; }
+
+  .desc { font-size: 8pt; color: #3d4b5c; margin: 4px 0 0; }
+
+  table.photos { width: 100%; border-collapse: separate; border-spacing: 5px 0; margin-left: -5px; }
+  table.photos td { width: 25%; padding: 0; }
+  .ph {
+    height: 84px;
+    border: 1px solid #d7dde4;
+    background: repeating-linear-gradient(-45deg, #eef1f4, #eef1f4 7px, #e6eaef 7px, #e6eaef 14px);
+    position: relative;
+    overflow: hidden;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph span {
+    position: absolute;
+    left: 0; right: 0; top: 34px;
+    text-align: center;
+    font-size: 6.4pt;
+    color: #6b7785;
+    letter-spacing: .03em;
+  }
+  .ph b { display: block; font-size: 7.4pt; color: #3d4b5c; }
+  .ph-cap { font-size: 6.4pt; color: #6b7785; text-align: center; margin-top: 2px; }
+
+  table.grid { width: 100%; border-collapse: collapse; }
+  table.grid td {
+    border: 1px solid #e1e6eb;
+    padding: 3.2px 5px;
+    font-size: 7.4pt;
+    width: 25%;
+  }
+  table.grid .g { color: #6b7785; display: block; font-size: 6.2pt; letter-spacing: .07em; text-transform: uppercase; }
+  .ok { color: #1f6b45; font-weight: bold; }
+  .bad { color: #a3271f; font-weight: bold; }
+  .unknown { color: #7b8794; font-weight: bold; }
+  .note { font-size: 6.8pt; color: #7b8794; margin-top: 3px; }
+
+  .p2head { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  .p2head td { font-size: 7pt; color: #5b6b7c; padding: 0; }
+  .p2head td.r { text-align: right; }
+
+  table.cost { width: 100%; border-collapse: collapse; margin-top: 2px; }
+  table.cost th {
+    background: #16243d;
+    color: #ffffff;
+    font-size: 6.6pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 4px 5px;
+    font-weight: bold;
+  }
+  table.cost td {
+    border-bottom: 1px solid #e1e6eb;
+    padding: 3.6px 5px;
+    font-size: 7.6pt;
+    vertical-align: top;
+  }
+  table.cost td.n { text-align: right; white-space: nowrap; }
+  table.cost tr.sub td { border-bottom: 1px solid #b9c3ce; font-weight: bold; }
+
+  table.totals { margin-left: auto; border-collapse: collapse; margin-top: 5px; width: 58%; }
+  table.totals td { padding: 2.2px 5px; font-size: 7.6pt; }
+  table.totals td.n { text-align: right; white-space: nowrap; }
+  table.totals tr.grand td { border-top: 1px solid #16243d; font-weight: bold; font-size: 8.6pt; padding-top: 4px; }
+
+  .range {
+    background: #eef6f1;
+    border-left: 3px solid #1f6b45;
+    padding: 6px 9px;
+    margin: 7px 0 2px;
+  }
+  .range .rl { font-size: 6.6pt; letter-spacing: .08em; text-transform: uppercase; color: #3f6f58; }
+  .range .rv { font-size: 15pt; font-weight: bold; color: #14503a; line-height: 1.15; }
+  .range .rc { font-size: 7pt; color: #3f6f58; }
+
+  ul.assump { margin: 3px 0 0; padding-left: 14px; }
+  ul.assump li { font-size: 7.4pt; color: #3d4b5c; margin-bottom: 2.4px; }
+
+  .box {
+    border: 1px dashed #c9d2da;
+    background: #fafbfc;
+    padding: 5px 8px 7px;
+    font-size: 7.2pt;
+    color: #3d4b5c;
+  }
+  .box .bl { font-size: 6.2pt; letter-spacing: .08em; text-transform: uppercase; color: #6b7785; margin-bottom: 2px; }
+
+  .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 6.6pt; word-break: break-all; }
+
+  table.sign { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  table.sign td { width: 50%; padding: 12px 10px 0 0; font-size: 7.2pt; color: #3d4b5c; }
+  .line { border-top: 1px solid #9aa6b2; margin-bottom: 2px; }
+  .small { font-size: 6.8pt; color: #6b7785; }
+
+  .disclaimer {
+    margin-top: 7px;
+    border-top: 1px solid #d7dde4;
+    padding-top: 5px;
+    font-size: 6.5pt;
+    color: #6b7785;
+    line-height: 1.4;
+  }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">ROAD DEFECT<br>EVIDENCE ANNEX<small>SUPPLEMENTARY EVIDENCE FOR A ROAD COMPLAINT</small></div>
+    </td>
+    <td class="docid">
+      Annex no. <strong>{{ id }}</strong><br>
+      Generated {{ generated_date }} · {{ generated_time }} PKT<br>
+      Template {{ template_version }} · Rawalpindi pilot
+    </td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<div class="warning">
+  <strong>NOT A GOVERNMENT DOCUMENT.</strong> This is supplementary evidence prepared by a citizen. Attach it to an official complaint — do not submit it as an official filing or a quotation.
+</div>
+
+<div class="urdu" dir="rtl" lang="ur">
+  <div class="ut">سڑک کی خرابی — ثبوت ضمیمہ</div>
+  <p>یہ کسی سرکاری محکمے کی سرکاری دستاویز نہیں ہے۔ یہ صرف شکایت کے ساتھ منسلک کرنے کے لیے ثبوت ہے۔</p>
+  <p>مقام: {{ urdu.location }} · گڑھا: {{ urdu.severity }} · تخمینی مرمت لاگت: {{ urdu.cost }}</p>
+  <p class="muted">تجویز کردہ محکمہ: {{ urdu.authority }} (تصدیق کریں) · دورانیہ: {{ urdu.duration }}</p>
+</div>
+
+<h2>Location and likely authority</h2>
+<table class="cols">
+  <tr>
+    <td style="width:57%">
+      <table class="data">
+        <tr><td class="k">Address</td><td class="v">{{ address }}</td></tr>
+        <tr><td class="k">Coordinates</td><td class="v">{{ lat_s }}° N, {{ lng_s }}° E <span class="small">(pin dropped by reporter)</span></td></tr>
+        <tr><td class="k">Road class</td><td class="v">{{ road_class_label }}</td></tr>
+        <tr><td class="k">Geofence</td><td class="v">{{ geofence_name }} <span class="small">{{ geofence_source }}</span></td></tr>
+        <tr><td class="k">Suggested authority</td><td class="v"><strong>{{ authority }}</strong> <span class="verify">VERIFY BEFORE FILING</span></td></tr>
+        <tr><td class="k">Confidence</td><td class="v">{{ authority_confidence_label }} — {{ verify_note }}</td></tr>
+        <tr><td class="k">If the pin is wrong</td><td class="v">Re-drop the pin before filing; the authority follows the pin, not the street name.</td></tr>
+      </table>
+    </td>
+    <td class="gap"></td>
+    <td style="width:43%">
+      <div class="map-wrap"><img src="{{ map_file }}" alt="Map of the reported location"></div>
+      <div class="map-cap">{{ map_caption }}</div>
+    </td>
+  </tr>
+</table>
+
+<h2>Defect summary</h2>
+<table class="stats">
+  <tr>
+    <td><div class="sl">Severity</div><div class="sv {{ severity }}">{{ severity_label }}</div></td>
+    <td><div class="sl">Surface area</div><div class="sv">{{ area_display }} <small>{{ area_note }}</small></div></td>
+    <td><div class="sl">Depth</div><div class="sv">{{ depth_display }} <small>{{ depth_note }}</small></div></td>
+    <td><div class="sl">Estimate confidence</div><div class="sv">{{ confidence_label }} <small>{{ confidence_note }}</small></div></td>
+  </tr>
+</table>
+<p class="desc">{{ description }}</p>
+
+<h2>Video evidence</h2>
+<table class="photos">
+  <tr>
+    {% for f in frame_slots %}
+    <td>
+      <div class="ph">
+        {% if f.src %}
+        <img src="{{ f.src }}" alt="Frame {{ f.n }}">
+        {% else %}
+        <span><b>FRAME {{ f.n }}</b>not available</span>
+        {% endif %}
+      </div>
+      <div class="ph-cap">{{ f.caption }}</div>
+    </td>
+    {% endfor %}
+  </tr>
+</table>
+<p class="note">Frames extracted at 1 fps; the {{ frame_count }} sharpest kept at up to 1280 px. Faces and number plates should be blurred before upload. Original video is not retained.</p>
+
+<h2>Capture conditions</h2>
+<table class="grid">
+  <tr>
+    <td><span class="g">Date / time</span>{{ capture.date_time }}</td>
+    <td><span class="g">Weather</span>{{ capture.weather }}</td>
+    <td><span class="g">Device</span>{{ capture.device }}</td>
+    <td><span class="g">Duration</span>{{ capture.duration }}</td>
+  </tr>
+  <tr>
+    <td><span class="g">Coin detected</span>{{ capture.coin_html|safe }}</td>
+    <td><span class="g">Camera angle</span>{{ capture.angle_html|safe }}</td>
+    <td><span class="g">Sharpness</span>{{ capture.sharpness_html|safe }}</td>
+    <td><span class="g">Full video kept</span>No — frames only</td>
+  </tr>
+</table>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page-break"></div>
+
+<table class="p2head">
+  <tr>
+    <td><strong style="color:#16243d">Cost and time basis</strong> · Annex {{ id }}</td>
+    <td class="r">Supplementary evidence — not a quotation</td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<h2>Repair cost basis (PKR)</h2>
+{% if has_cost %}
+<table class="cost">
+  <thead>
+    <tr>
+      <th style="width:34%">Item</th>
+      <th style="width:30%">Basis</th>
+      <th style="width:9%">Qty</th>
+      <th style="width:13%">Rate</th>
+      <th style="width:14%">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for it in cost["items"] %}
+    <tr>
+      <td>{{ it.item }}</td>
+      <td>{{ it.basis }}</td>
+      <td class="n">{{ it.qty_text }}</td>
+      <td class="n">{{ it.rate_text }}</td>
+      <td class="n">{{ it.amount_text }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="sub"><td colspan="4">Subtotal — measured items</td><td class="n">{{ cost.subtotal_text }}</td></tr>
+    <tr><td>Overheads and contractor margin</td><td>{{ cost.overhead_pct }}% of subtotal</td><td class="n">—</td><td class="n">{{ cost.overhead_pct }}%</td><td class="n">{{ cost.overhead_text }}</td></tr>
+    <tr><td>Sub-base contingency</td><td>{{ cost.contingency_pct }}% of subtotal, condition unknown</td><td class="n">—</td><td class="n">{{ cost.contingency_pct }}%</td><td class="n">{{ cost.contingency_text }}</td></tr>
+  </tbody>
+</table>
+
+<table class="totals">
+  <tr><td>Estimated total</td><td class="n">PKR {{ cost.total_text }}</td></tr>
+  <tr><td class="small">Range applied to the total</td><td class="n small">{{ cost.low_factor_pct }}% / +{{ cost.high_factor_pct }}%</td></tr>
+  <tr class="grand"><td>Range for planning</td><td class="n">{{ cost.low_text }} – {{ cost.high_text }}</td></tr>
+</table>
+
+<div class="range keep">
+  <div class="rl">Estimated repair cost</div>
+  <div class="rv">PKR {{ cost.low_text }} – {{ cost.high_text }}</div>
+  <div class="rc">Low: total {{ cost.low_factor_pct }}% for a shallow patch. High: total +{{ cost.high_factor_pct }}% for unseen depth and sub-base condition. Not a quotation.</div>
+</div>
+{% else %}
+<div class="warning keep">
+  <strong>COST NOT ESTIMATED.</strong> The Rs 10 coin was not detected in the frames, so area and cost are withheld. Severity is shown for triage only. Retake the video with the coin flat beside the hole, camera top-down, and generate a new annex.
+</div>
+{% endif %}
+
+<p style="font-size:7.8pt;margin:6px 0 0;"><strong>Repair duration:</strong> {{ duration_text }} — subject to crew availability, weather and traffic approval.</p>
+
+<h2>Assumptions and limitations</h2>
+<ul class="assump">
+  {% if has_cost %}
+  <li>Area is derived from the Rs 10 coin in frame. The CV model is uncalibrated, so area may be off by up to about 40%.</li>
+  {% else %}
+  <li>No scale reference was detected, so area and cost are not reported. Severity is an approximate class from the visible dark area.</li>
+  {% endif %}
+  <li>Depth is assumed at 5–10 cm, not measured. Sub-base condition is unknown and may require reconstruction, which this estimate excludes.</li>
+  <li>Excludes drainage, utilities, kerb, footpath, full reconstruction and long-term traffic management.</li>
+  <li>One defect only; adjacent failures and the rest of the road segment are not included.</li>
+  <li>Rates are placeholders until the current Punjab C&amp;W MRS item rates are verified — see reference below.</li>
+  <li>Duration is a work estimate, not a committed schedule. No completion date is promised.</li>
+</ul>
+
+<h2>Rate reference</h2>
+<div class="box keep">
+  <div class="bl">Source of unit rates</div>
+  {{ rate_card_name }}. Item: patch repair, 50 mm composite, per m².<br>
+  Source URL: <span class="mono">{{ rate_source_url }}</span> · Rates verified on: <span class="mono">{{ rate_verified_on }}</span> · Verified by: <span class="mono">{{ rate_verified_by }}</span><br>
+  {% if rate_status == "placeholder" %}
+  <span class="small">Template rates in this annex are illustrative and must be replaced before any real submission.</span>
+  {% endif %}
+</div>
+
+<h2>Evidence integrity</h2>
+<div class="box keep">
+  <div class="bl">Recorded at generation</div>
+  <div class="mono">Video SHA-256: {{ integrity.video_sha256 }}</div>
+  <div class="mono">Frames: {{ integrity.frame_count }} · per-frame SHA-256 recorded · Edited: no · Generated: {{ integrity.generated_at }} PKT · Template: {{ template_version }}</div>
+  <div class="small" style="margin-top:2px;">Hashes prove the frames shown are the frames uploaded. They do not prove what was filmed.</div>
+</div>
+
+<h2>Reported by</h2>
+<table class="sign">
+  <tr>
+    <td><div class="line"></div>Reporter name (optional)</td>
+    <td><div class="line"></div>Contact — phone or email (optional)</td>
+  </tr>
+  <tr>
+    <td><div class="line"></div>Reviewed by (citizen group / NGO, if any)</td>
+    <td><div class="line"></div>Date of review</td>
+  </tr>
+</table>
+
+<div class="disclaimer">
+  This annex is supplementary evidence prepared by a citizen using an automated tool. It is not an official government document, not a legal notice, and not a quotation. Cost and time figures are estimates based on the stated assumptions and may differ from the actual repair. The suggested authority is indicative and must be verified. No government officer has reviewed this document. The reporter is responsible for the accuracy of the location and for filing through the correct official channel.
+</div>
+
+</body>
+</html>

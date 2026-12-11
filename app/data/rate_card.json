@@ -1,0 +1,30 @@
+{
+  "province": "Punjab",
+  "system": "C&W Market Rate System (MRS)",
+  "fiscal_year": "2025-26",
+  "status": "placeholder",
+  "source_url": "",
+  "verified_on": "",
+  "verified_by": "",
+  "currency": "PKR",
+  "items": {
+    "dismantle_asphalt_per_m2": 450,
+    "patch_repair_50mm_per_m2": 2850,
+    "tack_coat_per_m2": 120,
+    "traffic_management_lump": 800
+  },
+  "overhead_pct": 15,
+  "contingency_pct": 20,
+  "range_low_factor": 0.85,
+  "range_high_factor": 1.40,
+  "severity_min_area_m2": {
+    "low": 0.05,
+    "medium": 0.15,
+    "high": 0.30
+  },
+  "scale_reference": {
+    "name": "Rs 10 coin",
+    "diameter_mm": 22.5
+  },
+  "note": "Illustrative rates only. Replace every value with the current Punjab C&W MRS item before any real submission."
+}

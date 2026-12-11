@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Citizen Review Sheet — Road Defect Evidence Annex</title>
+<meta name="author" content="Road Report prototype">
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 14mm 13mm;
+    @bottom-left {
+      content: "Citizen review sheet · Road Defect Evidence Annex · internal research, not a government form";
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.6pt;
+      color: #7b8794;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.6pt;
+      color: #7b8794;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Liberation Sans", "Noto Sans", sans-serif;
+    font-size: 8.4pt;
+    line-height: 1.36;
+    color: #1b2430;
+  }
+
+  .head { width: 100%; border-collapse: collapse; }
+  .head td { vertical-align: bottom; padding: 0; }
+  .brand {
+    font-size: 14pt;
+    font-weight: bold;
+    letter-spacing: .05em;
+    color: #16243d;
+    line-height: 1.1;
+  }
+  .brand small {
+    display: block;
+    font-size: 6.8pt;
+    font-weight: normal;
+    letter-spacing: .12em;
+    color: #5b6b7c;
+    margin-top: 2px;
+  }
+  .docid { text-align: right; font-size: 7.4pt; color: #3d4b5c; }
+  .docid strong { color: #16243d; }
+
+  .rule { border-top: 2px solid #16243d; margin: 5px 0 7px; }
+
+  .note {
+    background: #fff4e0;
+    border-left: 3px solid #b26a00;
+    padding: 3.5px 8px;
+    font-size: 7pt;
+    color: #7a4a00;
+    margin: 0 0 7px;
+  }
+
+  h2 {
+    font-size: 6.8pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #5b6b7c;
+    margin: 8px 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #d7dde4;
+    font-weight: bold;
+  }
+
+  p { margin: 0 0 4px; }
+
+  .frame {
+    border: 1px solid #b9c3ce;
+    background: #f2f5f9;
+    border-left: 4px solid #16243d;
+    padding: 7px 11px 6px;
+  }
+  .frame .who { font-size: 6.4pt; letter-spacing: .09em; text-transform: uppercase; color: #5b6b7c; margin-bottom: 2px; }
+  .frame .en { font-size: 10pt; line-height: 1.45; color: #16243d; }
+  .frame .ur {
+    font-family: "Noto Sans Arabic", sans-serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 10.5pt;
+    line-height: 1.9;
+    color: #16243d;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #d7dde4;
+  }
+
+  .cards { width: 100%; border-collapse: separate; border-spacing: 5px 0; margin-left: -5px; }
+  .cards td { width: 33.33%; vertical-align: top; padding: 0; }
+  .card { border: 1px solid #e1e6eb; background: #fafbfc; padding: 5px 7px; height: 100%; }
+  .card b { display: block; font-size: 7pt; letter-spacing: .05em; text-transform: uppercase; color: #16243d; margin-bottom: 2px; }
+  .card span { font-size: 7.4pt; color: #3d4b5c; }
+
+  table.qs { width: 100%; border-collapse: collapse; margin-top: 2px; }
+  table.qs th {
+    background: #16243d; color: #fff;
+    font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase;
+    text-align: left; padding: 3px 5px; font-weight: bold;
+  }
+  table.qs td { border: 1px solid #d7dde4; padding: 4px 6px; font-size: 7.8pt; vertical-align: top; }
+  table.qs td.n { width: 5%; text-align: center; font-weight: bold; color: #16243d; }
+  table.qs td.q { width: 46%; color: #16243d; }
+  table.qs td.l { width: 49%; color: #3d4b5c; font-size: 7.2pt; }
+  table.qs td.l b { color: #5b6b7c; font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; display: block; }
+
+  .cols { width: 100%; border-collapse: collapse; }
+  .cols td { vertical-align: top; padding: 0; }
+  .gap { width: 8px; }
+
+  table.score { width: 100%; border-collapse: collapse; }
+  table.score td { border-bottom: 1px solid #e1e6eb; padding: 4px 4px; font-size: 7.6pt; }
+  table.score td.lbl { width: 58%; color: #3d4b5c; }
+  table.score td.opt { color: #5b6b7c; white-space: nowrap; font-size: 7.2pt; }
+  .cb { display: inline-block; width: 8.5px; height: 8.5px; border: 1px solid #5b6b7c; margin-right: 3px; vertical-align: -1px; }
+
+  .box { border: 1px solid #d7dde4; background: #fafbfc; padding: 5px 8px; }
+  .box h4 { margin: 0 0 3px; font-size: 6.4pt; letter-spacing: .07em; text-transform: uppercase; color: #5b6b7c; }
+  .box ul { margin: 0; padding-left: 13px; }
+  .box li { font-size: 7.2pt; color: #3d4b5c; margin-bottom: 2.5px; }
+
+  .verdict { border: 1px solid #b9c3ce; background: #f7f9fb; padding: 6px 9px; margin-top: 7px; }
+  .verdict .h { font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: #5b6b7c; margin-bottom: 3px; }
+  .verdict .opts { font-size: 8pt; }
+  .verdict .opts span { display: inline-block; margin-right: 16px; }
+
+  .fine { font-size: 6.9pt; color: #7b8794; margin-top: 6px; }
+  .fine b { color: #5b6b7c; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">CITIZEN REVIEW SHEET
+        <small>THIRD READER · MEMBER OF THE PUBLIC · INTERVIEWER SHEET</small>
+      </div>
+    </td>
+    <td class="docid">
+      <strong>Validation pack</strong><br>
+      10 Dec 2026 · v0.1
+    </td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<div class="note"><strong>HAND THE 2-PAGE ANNEX TO THE READER. KEEP THIS SHEET.</strong> Read the box below aloud, then stop talking. Do not explain the document while they read.</div>
+
+<div class="frame">
+  <div class="who">Read this aloud — written for the reader, not about them</div>
+  <div class="en">“This was made from a phone video of a pothole. It is not a government form, and it is not a price quote. We want to know if it would help you report a bad road. Please read both pages. There are no wrong answers — we are testing the paper, not you.”</div>
+  <div class="ur">یہ کسی سرکاری محکمے کی دستاویز نہیں ہے۔ یہ ایک گڑھے کی ویڈیو سے تیار کی گئی ہے۔ براہِ کرم دونوں صفحے پڑھیں، پھر ہم چند سوال پوچھیں گے۔</div>
+</div>
+
+<h2>What the reader is looking at</h2>
+<table class="cards">
+  <tr>
+    <td><div class="card"><b>Page 1 — the evidence</b><span>Where the hole is, the photos, and how bad it is.</span></div></td>
+    <td><div class="card"><b>Page 2 — the money</b><span>A cost <i>range</i>, not a quote, plus what the estimate assumes.</span></div></td>
+    <td><div class="card"><b>The yellow banner</b><span>Says it is not a government document. It is meant to be attached to a complaint, not filed instead of one.</span></div></td>
+  </tr>
+</table>
+
+<h2>Questions — ask in this order, verbatim</h2>
+<table class="qs">
+  <tr><th>#</th><th>Question</th><th>Listen for</th></tr>
+  <tr>
+    <td class="n">1</td>
+    <td class="q">“In your own words, what is this document for?”</td>
+    <td class="l">“evidence for a complaint”, “proof of a pothole”. If they call it an official report or a quotation, write that down — do not correct them yet.</td>
+  </tr>
+  <tr>
+    <td class="n">2</td>
+    <td class="q">“If this were your street, what would you do with it?”</td>
+    <td class="l">A real next step: send a complaint, show a neighbour, take it to a ward office, or do nothing. “I’d keep it” is not an action — ask what happens next.</td>
+  </tr>
+  <tr>
+    <td class="n">3</td>
+    <td class="q">“What is confusing, or what is missing?”</td>
+    <td class="l">Words they skip, numbers they don’t believe, the map, the Urdu block, the authority name. Confusion is a finding about the paper.</td>
+  </tr>
+  <tr>
+    <td class="n">4</td>
+    <td class="q">“What would stop you from using it, or make you not trust it?”</td>
+    <td class="l">“Looks fake”, “who made this?”, “will they accept it?”, fear of being questioned, cost doubts, privacy worries.</td>
+  </tr>
+  <tr>
+    <td class="n">5</td>
+    <td class="q">“Where would you send it — and do you know how to do that?”</td>
+    <td class="l">Citizen’s Portal, ward office, cantonment board, a phone number, or “I don’t know”. “I don’t know” is a finding, not a failure.</td>
+  </tr>
+</table>
+
+<h2>Score this reader</h2>
+<table class="cols">
+  <tr>
+    <td style="width:57%">
+      <table class="score">
+        <tr><td class="lbl">Understood what the document is</td><td class="opt"><span class="cb"></span>Yes &nbsp; <span class="cb"></span>Partly &nbsp; <span class="cb"></span>No</td></tr>
+        <tr><td class="lbl">Would use it to report the road</td><td class="opt"><span class="cb"></span>Yes &nbsp; <span class="cb"></span>Maybe &nbsp; <span class="cb"></span>No</td></tr>
+        <tr><td class="lbl">Could name where to send it</td><td class="opt"><span class="cb"></span>Yes &nbsp; <span class="cb"></span>No</td></tr>
+        <tr><td class="lbl">Trust in the cost range (circle)</td><td class="opt">1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5</td></tr>
+        <tr><td class="lbl">Reading time, both pages</td><td class="opt">______ min</td></tr>
+        <tr><td class="lbl">Language used</td><td class="opt"><span class="cb"></span>English &nbsp; <span class="cb"></span>Urdu &nbsp; <span class="cb"></span>Other</td></tr>
+      </table>
+    </td>
+    <td class="gap"></td>
+    <td style="width:43%">
+      <div class="box">
+        <h4>Interviewer notes</h4>
+        <ul>
+          <li>Write the objection in their words, not yours.</li>
+          <li>If they misread it, that is the finding. Do not correct them mid-read.</li>
+          <li>Offer Urdu or Punjabi; use the Urdu line above.</li>
+          <li>No name needed. Do not photograph the reader.</li>
+        </ul>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<div class="verdict">
+  <div class="h">Verdict — tick one</div>
+  <div class="opts">
+    <span><span class="cb"></span><b>WOULD USE IT</b></span>
+    <span><span class="cb"></span><b>WOULD USE WITH CHANGES</b> — note them</span>
+    <span><span class="cb"></span><b>WOULD NOT USE IT</b></span>
+  </div>
+</div>
+
+<p class="fine"><b>How this reader counts.</b> This sheet feeds the same 2-of-3 gate on “would use or act”. A citizen who cannot tell what the document is for is a <i>wording</i> failure — fix the document, not the person. A citizen who understands it but would not use it is a <i>product</i> signal: ask what they do instead.</p>
+
+</body>
+</html>

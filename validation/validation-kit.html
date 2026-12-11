@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Officer Validation Pack — Road Defect Evidence Annex</title>
+<meta name="author" content="Road Report prototype">
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 15mm 13mm;
+    @bottom-left {
+      content: "Officer validation pack · Road Defect Evidence Annex · internal research, not for filing";
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.8pt;
+      color: #7b8794;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Liberation Sans", sans-serif;
+      font-size: 6.8pt;
+      color: #7b8794;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Liberation Sans", "Noto Sans", sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.4;
+    color: #1b2430;
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* header */
+  .head { width: 100%; border-collapse: collapse; }
+  .head td { vertical-align: bottom; padding: 0; }
+  .brand {
+    font-size: 14.5pt;
+    font-weight: bold;
+    letter-spacing: .05em;
+    color: #16243d;
+    line-height: 1.1;
+  }
+  .brand small {
+    display: block;
+    font-size: 7pt;
+    font-weight: normal;
+    letter-spacing: .12em;
+    color: #5b6b7c;
+    margin-top: 2px;
+  }
+  .docid { text-align: right; font-size: 7.6pt; color: #3d4b5c; }
+  .docid strong { color: #16243d; }
+
+  .rule { border-top: 2px solid #16243d; margin: 5px 0 7px; }
+
+  .warning {
+    background: #fff4e0;
+    border-left: 3px solid #b26a00;
+    padding: 4px 8px;
+    font-size: 7.2pt;
+    color: #7a4a00;
+    margin: 0 0 8px;
+  }
+
+  h2 {
+    font-size: 7pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #5b6b7c;
+    margin: 9px 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #d7dde4;
+    font-weight: bold;
+  }
+
+  p { margin: 0 0 5px; }
+  .lede { font-size: 9.4pt; color: #26313f; line-height: 1.45; }
+
+  .cols { width: 100%; border-collapse: collapse; }
+  .cols td { vertical-align: top; padding: 0; }
+  .gap { width: 12px; }
+
+  ul { margin: 3px 0 6px; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+
+  .card {
+    border: 1px solid #d7dde4;
+    background: #fafbfc;
+    padding: 7px 10px;
+  }
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 7pt;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #5b6b7c;
+  }
+
+  .script {
+    border-left: 3px solid #16243d;
+    background: #f2f5f9;
+    padding: 7px 11px;
+    font-size: 9pt;
+    line-height: 1.5;
+    color: #16243d;
+  }
+  .script .who { font-size: 6.6pt; letter-spacing: .09em; text-transform: uppercase; color: #5b6b7c; }
+
+  .steps { counter-reset: step; margin: 0; padding: 0; list-style: none; }
+  .steps li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 5px;
+    font-size: 8.2pt;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0.4px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: #16243d;
+    color: #fff;
+    font-size: 7pt;
+    text-align: center;
+    line-height: 15px;
+    font-weight: bold;
+  }
+  .steps b { color: #16243d; }
+
+  .gate {
+    border: 1px solid #b9c3ce;
+    background: #eef6f1;
+    border-left: 4px solid #1f6b45;
+    padding: 8px 11px;
+    margin-top: 8px;
+  }
+  .gate h3 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: .08em; text-transform: uppercase; color: #14503a; }
+  .gate p { margin: 0; font-size: 8.6pt; color: #1b3a2c; }
+
+  /* question blocks */
+  .q {
+    border: 1px solid #e1e6eb;
+    border-left: 3px solid #16243d;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    page-break-inside: avoid;
+  }
+  .q .qn { font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: #5b6b7c; }
+  .q .qt { font-size: 9.4pt; font-weight: bold; color: #16243d; margin: 1px 0 4px; line-height: 1.35; }
+  .q .meta { width: 100%; border-collapse: collapse; }
+  .q .meta td { vertical-align: top; padding: 1.5px 8px 1.5px 0; font-size: 7.4pt; color: #3d4b5c; width: 50%; }
+  .q .meta td b { color: #5b6b7c; font-size: 6.4pt; letter-spacing: .07em; text-transform: uppercase; display: block; font-weight: bold; }
+
+  /* scoring sheet */
+  .sheet-head { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  .sheet-head td { padding: 3px 6px 3px 0; font-size: 7.6pt; vertical-align: bottom; }
+  .field { border-bottom: 1px solid #9aa6b2; min-width: 40mm; }
+  .field.wide { min-width: 70mm; }
+
+  table.score { width: 100%; border-collapse: collapse; margin-top: 2px; }
+  table.score th {
+    background: #16243d;
+    color: #fff;
+    font-size: 6.4pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 3.5px 5px;
+    font-weight: bold;
+  }
+  table.score td {
+    border: 1px solid #d7dde4;
+    padding: 5px 6px;
+    font-size: 7.6pt;
+    vertical-align: top;
+  }
+  table.score td.qcell { width: 44%; }
+  table.score td.opt { width: 15%; text-align: center; color: #5b6b7c; }
+  table.score td.notes { width: 41%; }
+  .lines { height: 26px; background: repeating-linear-gradient(transparent, transparent 12px, #e6eaef 12px, #e6eaef 13px); }
+
+  .box { border: 1px solid #d7dde4; padding: 5px 8px; }
+  .box h4 { margin: 0 0 3px; font-size: 6.6pt; letter-spacing: .08em; text-transform: uppercase; color: #5b6b7c; }
+  .box .lines { height: 30px; }
+
+  .verdict { border: 1px solid #b9c3ce; background: #f7f9fb; padding: 7px 10px; margin-top: 6px; }
+  .verdict .opts { margin-top: 3px; font-size: 8.2pt; }
+  .verdict .opts span { display: inline-block; margin-right: 18px; }
+  .cb { display: inline-block; width: 9px; height: 9px; border: 1px solid #5b6b7c; margin-right: 4px; vertical-align: -1px; }
+
+  table.synth { width: 100%; border-collapse: collapse; }
+  table.synth th {
+    background: #16243d; color: #fff;
+    font-size: 6.4pt; letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 5px; text-align: left; font-weight: bold;
+  }
+  table.synth td { border: 1px solid #d7dde4; padding: 6px 5px; font-size: 7.6pt; vertical-align: top; height: 24px; }
+
+  ul.watch { margin: 3px 0 0; padding-left: 15px; }
+  ul.watch li { font-size: 7.6pt; margin-bottom: 3px; color: #3d4b5c; }
+  ul.watch b { color: #16243d; }
+
+  .muted { color: #7b8794; }
+  .small { font-size: 7pt; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 — BRIEFING ============================ -->
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">OFFICER VALIDATION PACK
+        <small>ROAD DEFECT EVIDENCE ANNEX · RAWALPINDI PILOT</small>
+      </div>
+    </td>
+    <td class="docid">
+      <strong>Research brief</strong><br>
+      10 Dec 2026 · v0.1 · 3 readers
+    </td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<div class="warning"><strong>INTERNAL RESEARCH DOCUMENT.</strong> Not a filing. Not a quotation. This pack is for interviewing people who process road complaints — it is not shown to citizens as a form.</div>
+
+<p class="lede">A citizen films a pothole, drops a pin, and gets a two-page evidence annex they can attach to a complaint. Before we build the computer vision or the app, we need to know whether the <em>document</em> is worth building. This pack runs three short interviews and records whether the reader would actually act on it.</p>
+
+<table class="cols">
+  <tr>
+    <td style="width:50%">
+      <div class="card">
+        <h3>What we are testing</h3>
+        <ul>
+          <li>Can a reader tell, in under a minute, that this is <b>evidence</b> and not an official filing or a quote?</li>
+          <li>Would they <b>accept or act on</b> it, and through which channel?</li>
+          <li>What makes them <b>reject</b> or distrust it?</li>
+        </ul>
+      </div>
+    </td>
+    <td class="gap"></td>
+    <td style="width:50%">
+      <div class="card">
+        <h3>What we are not doing</h3>
+        <ul>
+          <li>Not selling, pitching, or defending the document.</li>
+          <li>Not asking them to approve a design or a price.</li>
+          <li>Not collecting personal data beyond name, role, and office — with permission.</li>
+        </ul>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<h2>Before the interview</h2>
+<ol class="steps">
+  <li><b>Print the annex</b> double-sided (<span class="nowrap">annex/out/annex-demo.pdf</span>, 2 pages) and this pack single-sided. One annex per reader.</li>
+  <li><b>Recruit 3 readers.</b> At least two must be people who actually receive or process road complaints: a ward engineer, a complaint-desk clerk, a cantonment/DHA works officer. The third can be an NGO or local journalist.</li>
+  <li><b>Hand over the annex only.</b> Say the framing line below, then stop talking. Give them 3–5 minutes to read both pages.</li>
+  <li><b>Ask the five questions in order.</b> Record answers verbatim — especially the objections. Do not explain a number, a label, or a disclaimer unless they ask twice.</li>
+  <li><b>Fill one scoring sheet per reader</b> immediately, before the next interview. Memory drifts.</li>
+</ol>
+
+<h2>Say exactly this, then stay quiet</h2>
+<div class="script">
+  <div class="who">Interviewer, while handing over the two pages</div>
+  “A citizen recorded a pothole on their phone and this is what the tool produced. They want to attach it to a road complaint. Please read both pages, then I’ll ask what you make of it.”
+</div>
+
+<div class="gate">
+  <h3>Decision gate — read this before you start</h3>
+  <p><b>Build the capture app only if at least 2 of 3 readers say they would accept or act on the annex.</b> If two or more reject it on <em>credibility</em> (they don’t believe the area, the cost, or the authority), stop and fix the document first. A better camera will not rescue a document the reader doesn’t trust.</p>
+</div>
+
+<h2>Why this is the gate</h2>
+<p class="small">The annex is the product. If an officer will not act on paper, the same officer will not act on it because the app is polished. Three interviews cost a morning; a vision pipeline costs weeks and does not answer the only question that matters: <em>would this help you act?</em></p>
+
+<!-- ============================ PAGE 2 — SCRIPT ============================ -->
+<div class="page-break"></div>
+
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">INTERVIEW SCRIPT
+        <small>FIVE QUESTIONS · ASK IN THIS ORDER</small>
+      </div>
+    </td>
+    <td class="docid"><strong>Page 2</strong><br>Officer validation pack</td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<p class="small muted">Read each question as written. The wording is deliberately neutral — a leading question (“Wouldn’t this make complaints easier?”) produces a polite yes and teaches you nothing. After each answer, ask “anything else?” once, then move on.</p>
+
+<div class="q">
+  <div class="qn">Question 1 · Comprehension</div>
+  <div class="qt">“Walk me through what you understand this document to be.”</div>
+  <table class="meta"><tr>
+    <td><b>Listen for</b> Do they say “evidence”, “complaint attachment”, “estimate”? Do they call it an official report or a quotation?</td>
+    <td><b>Follow-up if stuck</b> “Who do you think made it, and what is it for?”</td>
+  </tr></table>
+</div>
+
+<div class="q">
+  <div class="qn">Question 2 · Action</div>
+  <div class="qt">“If a citizen handed you this, what would you do with it?”</div>
+  <table class="meta"><tr>
+    <td><b>Listen for</b> A concrete next step: accept at the desk, forward to a ward engineer, ask for a portal reference, reject. “I’d read it” is not an action — probe for what happens after.</td>
+    <td><b>Follow-up</b> “Who would it go to, and what would they need to see first?”</td>
+  </tr></table>
+</div>
+
+<div class="q">
+  <div class="qn">Question 3 · Gaps</div>
+  <div class="qt">“What’s missing before you could act on it?”</div>
+  <table class="meta"><tr>
+    <td><b>Listen for</b> Complaint reference number, citizen contact, exact address/landmark, department stamp, date of inspection, photos with a scale — or something we have not thought of.</td>
+    <td><b>Follow-up</b> “If we added that, would anything else still stop you?”</td>
+  </tr></table>
+</div>
+
+<div class="q">
+  <div class="qn">Question 4 · Rejection</div>
+  <div class="qt">“What in here would make you reject it or distrust it?”</div>
+  <table class="meta"><tr>
+    <td><b>Listen for</b> Doubt about the measured area, the cost range, the suggested authority, the “not a government document” label, or the idea of a citizen-produced PDF at all.</td>
+    <td><b>Follow-up</b> “Which single number or claim would you check first?”</td>
+  </tr></table>
+</div>
+
+<div class="q">
+  <div class="qn">Question 5 · Routing</div>
+  <div class="qt">“Who else in your office would need to see this, and in what form?”</div>
+  <table class="meta"><tr>
+    <td><b>Listen for</b> A named role, a channel (portal upload, email, printed file, WhatsApp), and a format constraint (single page, Urdu, stamped, a specific form number).</td>
+    <td><b>Follow-up</b> “Would a PDF attachment survive that process, or does it have to be entered somewhere?”</td>
+  </tr></table>
+</div>
+
+<div class="card" style="margin-top:2px">
+  <h3>Two optional probes — only if time allows</h3>
+  <ul style="margin-bottom:0">
+    <li>Point at the cost range and ask: <b>“Does this range make you trust the document more or less?”</b></li>
+    <li>Point at the “suggested authority — verify before filing” tag and ask: <b>“What would you do if this named the wrong department?”</b></li>
+  </ul>
+</div>
+
+<h2>Recording</h2>
+<p class="small">Ask permission before audio-recording. If refused, write answers verbatim on the scoring sheet. Names and offices are optional; a role (“ward engineer, Rawalpindi”) is enough. Do not record the annex itself as though it were a government form.</p>
+
+<!-- ============================ PAGE 3 — SCORING SHEET ============================ -->
+<div class="page-break"></div>
+
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">SCORING SHEET
+        <small>ONE PER READER · PRINT 3 COPIES</small>
+      </div>
+    </td>
+    <td class="docid"><strong>Page 3</strong><br>Reader ______ of 3</td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<table class="sheet-head">
+  <tr>
+    <td>Name <span class="field wide"></span></td>
+    <td>Date <span class="field"></span></td>
+  </tr>
+  <tr>
+    <td>Role / office <span class="field wide"></span></td>
+    <td>Interviewer <span class="field"></span></td>
+  </tr>
+  <tr>
+    <td colspan="2">Channel they use for complaints <span class="field" style="min-width:105mm"></span></td>
+  </tr>
+</table>
+
+<table class="score">
+  <tr>
+    <th>Question</th><th style="text-align:center">Answer</th><th>Notes / verbatim</th>
+  </tr>
+  <tr>
+    <td class="qcell"><b>Q1</b> What do they think this document is?</td>
+    <td class="opt"><span class="cb"></span>Clear<br><span class="cb"></span>Confused</td>
+    <td class="notes"><div class="lines"></div></td>
+  </tr>
+  <tr>
+    <td class="qcell"><b>Q2</b> What would they do with it?</td>
+    <td class="opt"><span class="cb"></span>Act<br><span class="cb"></span>Pass on<br><span class="cb"></span>Reject</td>
+    <td class="notes"><div class="lines"></div></td>
+  </tr>
+  <tr>
+    <td class="qcell"><b>Q3</b> What’s missing?</td>
+    <td class="opt"><span class="cb"></span>Nothing<br><span class="cb"></span>Listed →</td>
+    <td class="notes"><div class="lines"></div></td>
+  </tr>
+  <tr>
+    <td class="qcell"><b>Q4</b> What would make them reject it?</td>
+    <td class="opt"><span class="cb"></span>Nothing<br><span class="cb"></span>Listed →</td>
+    <td class="notes"><div class="lines"></div></td>
+  </tr>
+  <tr>
+    <td class="qcell"><b>Q5</b> Who else needs it, and in what form?</td>
+    <td class="opt"><span class="cb"></span>Named<br><span class="cb"></span>Unclear</td>
+    <td class="notes"><div class="lines"></div></td>
+  </tr>
+</table>
+
+<table class="cols" style="margin-top:6px">
+  <tr>
+    <td style="width:25%"><div class="box"><h4>Trust in the numbers (1–5)</h4><div class="lines"></div></div></td>
+    <td style="width:3%"></td>
+    <td style="width:25%"><div class="box"><h4>Usefulness (1–5)</h4><div class="lines"></div></div></td>
+    <td style="width:3%"></td>
+    <td style="width:44%"><div class="box"><h4>Time to understand both pages</h4><div class="lines"></div></div></td>
+  </tr>
+</table>
+
+<table class="cols" style="margin-top:4px">
+  <tr>
+    <td style="width:50%"><div class="box"><h4>Strongest part</h4><div class="lines"></div></div></td>
+    <td style="width:3%"></td>
+    <td style="width:47%"><div class="box"><h4>Biggest objection</h4><div class="lines"></div></div></td>
+  </tr>
+  <tr><td colspan="3" style="height:4px"></td></tr>
+  <tr>
+    <td colspan="3"><div class="box"><h4>One change that would move them from “no” to “yes”</h4><div class="lines" style="height:34px"></div></div></td>
+  </tr>
+</table>
+
+<div class="verdict">
+  <h4 style="margin:0 0 3px;font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase;color:#5b6b7c">Verdict — tick one</h4>
+  <div class="opts">
+    <span><span class="cb"></span><b>ACCEPT</b> — would file or act as-is</span>
+    <span><span class="cb"></span><b>ACCEPT WITH CHANGES</b> — name them above</span>
+    <span><span class="cb"></span><b>REJECT</b> — would not act</span>
+  </div>
+</div>
+
+<p class="small muted" style="margin-top:5px">Rule for the interviewer: if you find yourself explaining why a number is fine, stop. That explanation belongs in the next document version, not in the interview.</p>
+
+<!-- ============================ PAGE 4 — SYNTHESIS ============================ -->
+<div class="page-break"></div>
+
+<table class="head">
+  <tr>
+    <td>
+      <div class="brand">SYNTHESIS & DECISION
+        <small>FILL AFTER ALL THREE INTERVIEWS</small>
+      </div>
+    </td>
+    <td class="docid"><strong>Page 4</strong><br>Officer validation pack</td>
+  </tr>
+</table>
+<div class="rule"></div>
+
+<table class="synth">
+  <tr>
+    <th style="width:22%">Reader</th>
+    <th style="width:16%">Verdict</th>
+    <th style="width:13%">Would act?</th>
+    <th style="width:12%">Trust /5</th>
+    <th style="width:19%">Top objection</th>
+    <th>One change requested</th>
+  </tr>
+  <tr><td><b>1.</b> <span class="small muted">role, office</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>2.</b> <span class="small muted">role, office</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>3.</b> <span class="small muted">role, office</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<div class="gate" style="margin-top:8px">
+  <h3>Gate result</h3>
+  <p><span class="cb"></span><b>PASS</b> — 2 or more accepted or would act → build the capture flow (step 3). &nbsp;&nbsp; <span class="cb"></span><b>FAIL</b> — 2 or more rejected on credibility → revise this document before writing any app code.</p>
+</div>
+
+<h2>Failure modes — what a “no” usually means</h2>
+<ul class="watch">
+  <li><b>“This looks like an official quotation.”</b> → the disclaimer and the “not a government document” banner are not doing their job. Fix wording, not the model.</li>
+  <li><b>“I don’t believe the area / the cost.”</b> → credibility problem. Drop the m² claim to a severity class, or widen the range and show the assumptions more plainly.</li>
+  <li><b>“This isn’t our department.”</b> → geofence or road-class error. A data problem, not a CV problem.</li>
+  <li><b>“Who is responsible for this?”</b> → liability question. The citizen is the author; the tool is a template. Say so on page 1.</li>
+  <li><b>“We can’t accept a PDF.”</b> → intake-channel problem. The annex is an attachment, not a submission. Learn the real channel before building.</li>
+  <li><b>“It needs to be in Urdu.”</b> → scope signal, not a bug. Note it; full translation is already out of v1.</li>
+</ul>
+
+<h2>After the three interviews</h2>
+<table class="cols">
+  <tr>
+    <td style="width:50%">
+      <div class="card">
+        <h3>If the gate passes</h3>
+        <ul style="margin-bottom:0">
+          <li>Freeze the annex layout at the version they saw.</li>
+          <li>Build step 3: capture + mandatory pin + frame extraction.</li>
+          <li>Keep the first 50 reports human-reviewed.</li>
+        </ul>
+      </div>
+    </td>
+    <td class="gap"></td>
+    <td style="width:50%">
+      <div class="card">
+        <h3>If the gate fails</h3>
+        <ul style="margin-bottom:0">
+          <li>Change one thing at a time and re-test with a new reader.</li>
+          <li>Do not add features to compensate for distrust.</li>
+          <li>If the objection is the medium itself, stop and rethink.</li>
+        </ul>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<h2>Log</h2>
+<table class="synth">
+  <tr><th style="width:20%">Date</th><th style="width:30%">Reader</th><th>Outcome / note</th></tr>
+  <tr><td>&nbsp;</td><td></td><td></td></tr>
+  <tr><td>&nbsp;</td><td></td><td></td></tr>
+  <tr><td>&nbsp;</td><td></td><td></td></tr>
+</table>
+
+<p class="small muted" style="margin-top:10px">Pack v0.1 · 10 Dec 2026 · Road Defect Evidence Annex, Rawalpindi pilot. The annex under review is a prototype; its frames, map, MRS rates, and hashes are placeholders.</p>
+
+</body>
+</html>

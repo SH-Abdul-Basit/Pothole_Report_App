@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ v.id }} — Road Report</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">RR</span>
+    <span class="brand-text">Road Report<small>Rawalpindi pilot</small></span>
+  </a>
+  <div class="topbar-right">
+    <span class="pill warn">Not a government document</span>
+    <a class="btn small ghost" href="/">New report</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a href="/">Reports</a> <span>/</span> {{ v.id }}</nav>
+
+  <section class="report-head">
+    <div>
+      <div class="idline"><span class="badge {{ v.severity }}">{{ v.severity_label }}</span> <span class="muted">{{ v.when }}</span></div>
+      <h1>{{ v.address }}</h1>
+      <p class="muted">{{ v.lat }}, {{ v.lng }} · {{ v.road_class_label }}</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn primary" href="{{ v.pdf_url }}">Download annex PDF</a>
+      <a class="btn ghost" href="{{ v.html_url }}" target="_blank" rel="noopener">Preview HTML</a>
+      <a class="btn ghost" href="{{ v.api_url }}" target="_blank" rel="noopener">JSON</a>
+    </div>
+  </section>
+
+  <div class="layout report-layout">
+    <div class="main-col">
+      <section class="card">
+        <div class="card-head">
+          <h2>Evidence frames</h2>
+          <span class="hint">{{ v.frame_count }} kept · full video not retained</span>
+        </div>
+        {% if v.frames %}
+        <div class="gallery">
+          {% for f in v.frames %}
+          <figure>
+            <img src="{{ f.url }}" alt="{{ f.caption }}" loading="lazy">
+            <figcaption>{{ f.caption }}{% if f.t_s is not none %} · {{ f.t_s }} s{% endif %}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">No frames were extracted from this upload.</p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Repair cost</h2>
+          <span class="hint">Estimate, not a quotation</span>
+        </div>
+        {% if v.has_cost %}
+        <div class="range-big">
+          <div>
+            <span class="range-label">Planning range</span>
+            <div class="range-value">PKR {{ "{:,}".format(v.cost.total_low_pkr) }} – {{ "{:,}".format(v.cost.total_high_pkr) }}</div>
+          </div>
+          <div class="range-total">Estimated total<br><b>PKR {{ "{:,}".format(v.cost.total_pkr) }}</b></div>
+        </div>
+        <table class="mini-table">
+          <thead><tr><th>Item</th><th>Basis</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            {% for it in v.cost["items"] %}
+            <tr><td>{{ it.item }}</td><td class="muted">{{ it.basis }}</td><td class="num">{{ "{:,}".format(it.amount_pkr) }}</td></tr>
+            {% endfor %}
+            <tr><td colspan="2">Subtotal</td><td class="num">{{ "{:,}".format(v.cost.subtotal_pkr) }}</td></tr>
+            <tr><td colspan="2">Overheads {{ v.cost.overhead_pct }}%</td><td class="num">{{ "{:,}".format(v.cost.overhead_pkr) }}</td></tr>
+            <tr><td colspan="2">Contingency {{ v.cost.contingency_pct }}%</td><td class="num">{{ "{:,}".format(v.cost.contingency_pkr) }}</td></tr>
+            <tr class="total"><td colspan="2">Estimated total</td><td class="num">{{ "{:,}".format(v.cost.total_pkr) }}</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Rates: {{ v.cost.rate_card }}. {{ "Placeholder rates — verify before any real use." if v.cost.rates_status == "placeholder" else "" }}</p>
+        {% else %}
+        <div class="notice warn">
+          <b>Cost not estimated.</b> The Rs 10 coin was not detected, so area and cost are withheld. Severity is shown for triage only. Retake the video with the coin flat beside the hole, top-down, and generate a new report.
+        </div>
+        {% endif %}
+        <p class="fine"><b>Repair duration:</b> {{ v.duration_text }} — subject to crew availability, weather and traffic approval.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Correct the analysis</h2>
+          <span class="hint">Your correction is saved as a label</span>
+        </div>
+        <form method="post" action="/r/{{ v.id }}/correct" class="correction">
+          <div class="field">
+            <label for="severity">Severity</label>
+            <select id="severity" name="severity">
+              {% if v.severity == "unknown" %}<option value="unknown" selected>Not assessed — refilm or choose</option>{% endif %}
+              <option value="low" {{ "selected" if v.severity == "low" else "" }}>Low — shallow, passable</option>
+              <option value="medium" {{ "selected" if v.severity == "medium" else "" }}>Medium — needs patching</option>
+              <option value="high" {{ "selected" if v.severity == "high" else "" }}>High — safety risk</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="coin-detected" name="coin_detected" value="yes" {{ "checked" if v.coin_detected else "" }}> <span>The Rs 10 coin was visible in the frames</span></label>
+          </div>
+          <div class="field">
+            <label for="area_m2">Measured area (m²) <span class="optional">optional</span></label>
+            <input type="number" id="area_m2" name="area_m2" step="0.001" min="0.001" max="25" value="{{ '%.3f'|format(v.area_m2) if v.area_m2 else '' }}">
+            <p class="hint">Only used when the coin is ticked. Leave blank to keep the current area (if any).</p>
+          </div>
+          <button type="submit" class="btn">Save correction</button>
+        </form>
+        {% if v.corrections %}
+        <p class="fine">{{ v.corrections|length }} correction(s) recorded. The annex re-renders from the corrected values.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <h3>Suggested authority</h3>
+        <p class="authority">{{ v.authority }}</p>
+        <p><span class="verify">VERIFY BEFORE FILING</span> <span class="badge soft">{{ v.authority_confidence }} confidence</span></p>
+        <p class="fine">{{ v.verify_note }}</p>
+        <p class="fine">Geofence: {{ v.geofence_name }}</p>
+      </section>
+
+      <section class="card">
+        <h3>Defect</h3>
+        <dl class="facts">
+          <div><dt>Defect found</dt><dd>{{ "Yes" if v.detected else "No" }}</dd></div>
+          <div><dt>Severity</dt><dd><span class="badge {{ v.severity }}">{{ v.severity_label }}</span></dd></div>
+          <div><dt>Area</dt><dd>{{ ('%.2f m²'|format(v.area_m2)) if v.area_m2 else 'Not measured' }}</dd></div>
+          <div><dt>Depth</dt><dd>~8 cm (assumed)</dd></div>
+          <div><dt>Confidence</dt><dd>{{ v.confidence_label }}{% if v.confidence_note %} <span class="muted">— {{ v.confidence_note }}</span>{% endif %}</dd></div>
+          <div><dt>Coin detected</dt><dd>{{ "Yes" if v.coin_detected else "No" }}</dd></div>
+          <div><dt>Camera angle</dt><dd>{{ "Pass (coin circular)" if v.angle_ok is true else ("Fail (foreshortened)" if v.angle_ok is false else "Not measured") }}</dd></div>
+        </dl>
+        {% if v.notes %}
+        <ul class="notes-list">
+          {% for n in v.notes %}<li>{{ n }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+
+      <section class="card map-card">
+        <h3>Location</h3>
+        <img src="{{ v.map_url }}" alt="Location map">
+        <p class="fine">Pin for orientation only. Not a survey.</p>
+      </section>
+
+      <section class="card">
+        <h3>Capture</h3>
+        <dl class="facts">
+          <div><dt>Frames kept</dt><dd>{{ v.frame_count }}</dd></div>
+          <div><dt>Device</dt><dd>{{ v.report.capture.device }}</dd></div>
+          <div><dt>Duration</dt><dd>{{ v.report.capture.duration_s }} s</dd></div>
+          <div><dt>Full video</dt><dd>Not retained</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>{{ v.id }} · evidence annex, not an official filing.</span>
+  <a href="/">Start another report</a>
+</footer>
+
+<script>
+  (function () {
+    var coin = document.getElementById('coin-detected');
+    var area = document.getElementById('area_m2');
+    function sync() {
+      if (!coin || !area) return;
+      area.disabled = !coin.checked;
+      if (!coin.checked) area.value = '';
+    }
+    if (coin) { coin.addEventListener('change', sync); sync(); }
+  })();
+</script>
+</body>
+</html>

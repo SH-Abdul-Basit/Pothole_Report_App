@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "rwp_01",
+    "name": "Saidpur Road — Street 4",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "high",
+    "center": [
+      33.5983,
+      73.0521
+    ],
+    "polygon": [
+      [
+        33.5983,
+        73.056677
+      ],
+      [
+        33.600733,
+        73.055228
+      ],
+      [
+        33.601866,
+        73.0521
+      ],
+      [
+        33.6006,
+        73.049142
+      ],
+      [
+        33.5983,
+        73.047262
+      ],
+      [
+        33.595633,
+        73.048671
+      ],
+      [
+        33.594671,
+        73.0521
+      ],
+      [
+        33.596027,
+        73.055023
+      ],
+      [
+        33.5983,
+        73.056677
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Pilot segment next to the demo pin."
+  },
+  {
+    "id": "rwp_02",
+    "name": "Murree Road — Saddar to Faizabad",
+    "road_class": "nha",
+    "authority": "National Highway Authority (NHA)",
+    "confidence": "medium",
+    "center": [
+      33.605,
+      73.062
+    ],
+    "polygon": [
+      [
+        33.605,
+        73.070042
+      ],
+      [
+        33.608416,
+        73.068073
+      ],
+      [
+        33.609997,
+        73.062
+      ],
+      [
+        33.608021,
+        73.056629
+      ],
+      [
+        33.605,
+        73.053489
+      ],
+      [
+        33.601662,
+        73.056066
+      ],
+      [
+        33.600326,
+        73.062
+      ],
+      [
+        33.602116,
+        73.067128
+      ],
+      [
+        33.605,
+        73.070042
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "N-5 corridor. Section ownership changes near Faizabad."
+  },
+  {
+    "id": "rwp_03",
+    "name": "Peshawar Road — Westridge to Golra",
+    "road_class": "nha",
+    "authority": "National Highway Authority (NHA)",
+    "confidence": "medium",
+    "center": [
+      33.606,
+      72.997
+    ],
+    "polygon": [
+      [
+        33.606,
+        73.005408
+      ],
+      [
+        33.609441,
+        73.003118
+      ],
+      [
+        33.610157,
+        72.997
+      ],
+      [
+        33.609563,
+        72.990667
+      ],
+      [
+        33.606,
+        72.989587
+      ],
+      [
+        33.602688,
+        72.991111
+      ],
+      [
+        33.601941,
+        72.997
+      ],
+      [
+        33.602621,
+        73.003007
+      ],
+      [
+        33.606,
+        73.005408
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "N-5. Verify NHA vs C&W for the side roads."
+  },
+  {
+    "id": "rwp_04",
+    "name": "Islamabad Highway — Faizabad to Koral",
+    "road_class": "nha",
+    "authority": "National Highway Authority (NHA)",
+    "confidence": "medium",
+    "center": [
+      33.628,
+      73.079
+    ],
+    "polygon": [
+      [
+        33.628,
+        73.086064
+      ],
+      [
+        33.631207,
+        73.084131
+      ],
+      [
+        33.632871,
+        73.079
+      ],
+      [
+        33.631692,
+        73.073094
+      ],
+      [
+        33.628,
+        73.071694
+      ],
+      [
+        33.624793,
+        73.073869
+      ],
+      [
+        33.623322,
+        73.079
+      ],
+      [
+        33.624246,
+        73.085007
+      ],
+      [
+        33.628,
+        73.086064
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "High-speed corridor; capture from the service road only."
+  },
+  {
+    "id": "rwp_05",
+    "name": "Bank Road — Saddar",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "high",
+    "center": [
+      33.589,
+      73.048
+    ],
+    "polygon": [
+      [
+        33.589,
+        73.051617
+      ],
+      [
+        33.590946,
+        73.050433
+      ],
+      [
+        33.591951,
+        73.048
+      ],
+      [
+        33.590774,
+        73.045783
+      ],
+      [
+        33.589,
+        73.044334
+      ],
+      [
+        33.58708,
+        73.045599
+      ],
+      [
+        33.586127,
+        73.048
+      ],
+      [
+        33.587177,
+        73.050279
+      ],
+      [
+        33.589,
+        73.051617
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Dense commercial frontage."
+  },
+  {
+    "id": "rwp_06",
+    "name": "Mall Road — Rawalpindi",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "medium",
+    "center": [
+      33.592,
+      73.042
+    ],
+    "polygon": [
+      [
+        33.592,
+        73.045308
+      ],
+      [
+        33.593974,
+        73.044468
+      ],
+      [
+        33.594519,
+        73.042
+      ],
+      [
+        33.593903,
+        73.039621
+      ],
+      [
+        33.592,
+        73.038859
+      ],
+      [
+        33.590252,
+        73.039816
+      ],
+      [
+        33.589345,
+        73.042
+      ],
+      [
+        33.590202,
+        73.044248
+      ],
+      [
+        33.592,
+        73.045308
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": ""
+  },
+  {
+    "id": "rwp_07",
+    "name": "Committee Chowk",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "medium",
+    "center": [
+      33.586,
+      73.044
+    ],
+    "polygon": [
+      [
+        33.586,
+        73.047121
+      ],
+      [
+        33.587389,
+        73.045768
+      ],
+      [
+        33.588319,
+        73.044
+      ],
+      [
+        33.58755,
+        73.042028
+      ],
+      [
+        33.586,
+        73.040903
+      ],
+      [
+        33.584479,
+        73.042064
+      ],
+      [
+        33.583579,
+        73.044
+      ],
+      [
+        33.584572,
+        73.045818
+      ],
+      [
+        33.586,
+        73.047121
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Junction; confirm which approach is municipal."
+  },
+  {
+    "id": "rwp_08",
+    "name": "Raja Bazaar",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "low",
+    "center": [
+      33.594,
+      73.04
+    ],
+    "polygon": [
+      [
+        33.594,
+        73.042615
+      ],
+      [
+        33.595717,
+        73.042185
+      ],
+      [
+        33.596435,
+        73.04
+      ],
+      [
+        33.595377,
+        73.038247
+      ],
+      [
+        33.594,
+        73.036967
+      ],
+      [
+        33.592364,
+        73.037918
+      ],
+      [
+        33.591705,
+        73.04
+      ],
+      [
+        33.592627,
+        73.041747
+      ],
+      [
+        33.594,
+        73.042615
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Pedestrian-heavy; capture outside peak hours."
+  },
+  {
+    "id": "rwp_09",
+    "name": "Satellite Town — 6th Road",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "high",
+    "center": [
+      33.582,
+      73.043
+    ],
+    "polygon": [
+      [
+        33.582,
+        73.046409
+      ],
+      [
+        33.584088,
+        73.045645
+      ],
+      [
+        33.584817,
+        73.043
+      ],
+      [
+        33.584094,
+        73.040348
+      ],
+      [
+        33.582,
+        73.039422
+      ],
+      [
+        33.579695,
+        73.04008
+      ],
+      [
+        33.578956,
+        73.043
+      ],
+      [
+        33.579754,
+        73.045845
+      ],
+      [
+        33.582,
+        73.046409
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Residential/commercial mix."
+  },
+  {
+    "id": "rwp_10",
+    "name": "Shamsabad",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "medium",
+    "center": [
+      33.575,
+      73.061
+    ],
+    "polygon": [
+      [
+        33.575,
+        73.064599
+      ],
+      [
+        33.577122,
+        73.063688
+      ],
+      [
+        33.578046,
+        73.061
+      ],
+      [
+        33.577101,
+        73.058338
+      ],
+      [
+        33.575,
+        73.057121
+      ],
+      [
+        33.572885,
+        73.058321
+      ],
+      [
+        33.571987,
+        73.061
+      ],
+      [
+        33.57303,
+        73.063495
+      ],
+      [
+        33.575,
+        73.064599
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": ""
+  },
+  {
+    "id": "rwp_11",
+    "name": "Gulzar-e-Quaid",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "medium",
+    "center": [
+      33.59,
+      73.065
+    ],
+    "polygon": [
+      [
+        33.59,
+        73.068308
+      ],
+      [
+        33.592,
+        73.0675
+      ],
+      [
+        33.59294,
+        73.065
+      ],
+      [
+        33.592198,
+        73.062253
+      ],
+      [
+        33.59,
+        73.06161
+      ],
+      [
+        33.588005,
+        73.062506
+      ],
+      [
+        33.587284,
+        73.065
+      ],
+      [
+        33.587996,
+        73.067505
+      ],
+      [
+        33.59,
+        73.068308
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": ""
+  },
+  {
+    "id": "rwp_12",
+    "name": "Chaklala Scheme III",
+    "road_class": "cantonment",
+    "authority": "Cantonment Board Rawalpindi",
+    "confidence": "medium",
+    "center": [
+      33.579,
+      73.071
+    ],
+    "polygon": [
+      [
+        33.579,
+        73.07466
+      ],
+      [
+        33.581094,
+        73.073617
+      ],
+      [
+        33.58246,
+        73.071
+      ],
+      [
+        33.581285,
+        73.068144
+      ],
+      [
+        33.579,
+        73.06721
+      ],
+      [
+        33.576827,
+        73.068283
+      ],
+      [
+        33.575767,
+        73.071
+      ],
+      [
+        33.576831,
+        73.073712
+      ],
+      [
+        33.579,
+        73.07466
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Cantonment boundary runs through Chaklala."
+  },
+  {
+    "id": "rwp_13",
+    "name": "Westridge",
+    "road_class": "cantonment",
+    "authority": "Cantonment Board Rawalpindi",
+    "confidence": "medium",
+    "center": [
+      33.6,
+      72.99
+    ],
+    "polygon": [
+      [
+        33.6,
+        72.994045
+      ],
+      [
+        33.602059,
+        72.992573
+      ],
+      [
+        33.603031,
+        72.99
+      ],
+      [
+        33.602225,
+        72.987219
+      ],
+      [
+        33.6,
+        72.986464
+      ],
+      [
+        33.597738,
+        72.987173
+      ],
+      [
+        33.596453,
+        72.99
+      ],
+      [
+        33.597776,
+        72.99278
+      ],
+      [
+        33.6,
+        72.994045
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": ""
+  },
+  {
+    "id": "rwp_14",
+    "name": "Saddar Cantonment",
+    "road_class": "cantonment",
+    "authority": "Cantonment Board Rawalpindi",
+    "confidence": "medium",
+    "center": [
+      33.583,
+      73.055
+    ],
+    "polygon": [
+      [
+        33.583,
+        73.059078
+      ],
+      [
+        33.585097,
+        73.057621
+      ],
+      [
+        33.586557,
+        73.055
+      ],
+      [
+        33.585493,
+        73.051884
+      ],
+      [
+        33.583,
+        73.051032
+      ],
+      [
+        33.580648,
+        73.052061
+      ],
+      [
+        33.580019,
+        73.055
+      ],
+      [
+        33.580888,
+        73.05764
+      ],
+      [
+        33.583,
+        73.059078
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Cantonment roads sit beside municipal roads here."
+  },
+  {
+    "id": "rwp_15",
+    "name": "DHA Phase 1",
+    "road_class": "dha",
+    "authority": "DHA Rawalpindi",
+    "confidence": "medium",
+    "center": [
+      33.545,
+      73.09
+    ],
+    "polygon": [
+      [
+        33.545,
+        73.094101
+      ],
+      [
+        33.547662,
+        73.093423
+      ],
+      [
+        33.54882,
+        73.09
+      ],
+      [
+        33.547407,
+        73.086906
+      ],
+      [
+        33.545,
+        73.085741
+      ],
+      [
+        33.542706,
+        73.08705
+      ],
+      [
+        33.541852,
+        73.09
+      ],
+      [
+        33.542695,
+        73.092964
+      ],
+      [
+        33.545,
+        73.094101
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Society-maintained roads."
+  },
+  {
+    "id": "rwp_16",
+    "name": "DHA Phase 2",
+    "road_class": "dha",
+    "authority": "DHA Rawalpindi",
+    "confidence": "low",
+    "center": [
+      33.535,
+      73.1
+    ],
+    "polygon": [
+      [
+        33.535,
+        73.104928
+      ],
+      [
+        33.537295,
+        73.102951
+      ],
+      [
+        33.538175,
+        73.1
+      ],
+      [
+        33.537245,
+        73.097114
+      ],
+      [
+        33.535,
+        73.095225
+      ],
+      [
+        33.532312,
+        73.096545
+      ],
+      [
+        33.531087,
+        73.1
+      ],
+      [
+        33.532419,
+        73.103318
+      ],
+      [
+        33.535,
+        73.104928
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Boundary approximate."
+  },
+  {
+    "id": "rwp_17",
+    "name": "Bahria Town Phase 1–4",
+    "road_class": "bahria",
+    "authority": "Bahria Town Rawalpindi",
+    "confidence": "medium",
+    "center": [
+      33.53,
+      73.09
+    ],
+    "polygon": [
+      [
+        33.53,
+        73.095012
+      ],
+      [
+        33.532894,
+        73.093618
+      ],
+      [
+        33.53381,
+        73.09
+      ],
+      [
+        33.53312,
+        73.0861
+      ],
+      [
+        33.53,
+        73.084724
+      ],
+      [
+        33.526994,
+        73.086243
+      ],
+      [
+        33.52604,
+        73.09
+      ],
+      [
+        33.526944,
+        73.09382
+      ],
+      [
+        33.53,
+        73.095012
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Private society; complaint channel is internal."
+  },
+  {
+    "id": "rwp_18",
+    "name": "Bahria Town Phase 7–8",
+    "road_class": "bahria",
+    "authority": "Bahria Town Rawalpindi",
+    "confidence": "low",
+    "center": [
+      33.52,
+      73.105
+    ],
+    "polygon": [
+      [
+        33.52,
+        73.110103
+      ],
+      [
+        33.52302,
+        73.108775
+      ],
+      [
+        33.523781,
+        73.105
+      ],
+      [
+        33.523089,
+        73.101138
+      ],
+      [
+        33.52,
+        73.099534
+      ],
+      [
+        33.516863,
+        73.101078
+      ],
+      [
+        33.515874,
+        73.105
+      ],
+      [
+        33.517287,
+        73.108391
+      ],
+      [
+        33.52,
+        73.110103
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Boundary approximate."
+  },
+  {
+    "id": "rwp_19",
+    "name": "Adiala Road",
+    "road_class": "provincial",
+    "authority": "Punjab Communication & Works (C&W)",
+    "confidence": "medium",
+    "center": [
+      33.535,
+      73.02
+    ],
+    "polygon": [
+      [
+        33.535,
+        73.024582
+      ],
+      [
+        33.537492,
+        73.023203
+      ],
+      [
+        33.538444,
+        73.02
+      ],
+      [
+        33.537632,
+        73.016616
+      ],
+      [
+        33.535,
+        73.015583
+      ],
+      [
+        33.532739,
+        73.017093
+      ],
+      [
+        33.531385,
+        73.02
+      ],
+      [
+        33.532794,
+        73.022836
+      ],
+      [
+        33.535,
+        73.024582
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": "Provincial road; verify C&W vs municipal."
+  },
+  {
+    "id": "rwp_20",
+    "name": "Dhoke Kala Khan",
+    "road_class": "municipal",
+    "authority": "Rawalpindi Municipal Corporation",
+    "confidence": "low",
+    "center": [
+      33.59,
+      73.03
+    ],
+    "polygon": [
+      [
+        33.59,
+        73.033841
+      ],
+      [
+        33.592147,
+        73.032684
+      ],
+      [
+        33.592495,
+        73.03
+      ],
+      [
+        33.59185,
+        73.027688
+      ],
+      [
+        33.59,
+        73.026715
+      ],
+      [
+        33.587909,
+        73.027387
+      ],
+      [
+        33.587203,
+        73.03
+      ],
+      [
+        33.587986,
+        73.032518
+      ],
+      [
+        33.59,
+        73.033841
+      ]
+    ],
+    "source": "Manually drawn pilot polygon (approximate)",
+    "verified_on": "2026-12-10",
+    "notes": ""
+  }
+]
